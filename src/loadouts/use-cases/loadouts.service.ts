@@ -14,15 +14,14 @@ export class LoadoutsService {
     return this.repository.findById(id);
   }
 
+  findByUserId(userId: string): Promise<Loadout[]> {
+    return this.repository.findByUserId(userId);
+  }
+
   create(loadoutData: Omit<Loadout, 'id'>) {
+    console.log('Data recibida en create:', loadoutData);
     return this.repository.create(
-      new Loadout({
-        name: loadoutData.name,
-        primaryWeapon: loadoutData.primaryWeapon,
-        secondaryWeapon: loadoutData.secondaryWeapon,
-        perks: loadoutData.perks,
-        userId: loadoutData.userId
-      }),
+      new Loadout(loadoutData),
     )
   }
 

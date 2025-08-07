@@ -14,17 +14,25 @@ export class LoadoutPrismaRepository implements LoadoutRepository {
     async findById(id: string): Promise<Loadout | null> {
         return this.prisma.loadout.findUnique({ where: { id } });
     }
+    
+    async findByUserId(userId: string): Promise<Loadout[]> {
+    return this.prisma.loadout.findMany({
+        where: { userId },
+    });
+}
 
     async create(loadout: Omit<Loadout, 'id'>): Promise<Loadout> {
-        return this.prisma.loadout.create({
+        const created = await this.prisma.loadout.create({
             data: {
                 name: loadout.name,
                 primaryWeapon: loadout.primaryWeapon,
                 secondaryWeapon: loadout.secondaryWeapon,
                 perks: loadout.perks,
-                userId: loadout.userId
+                userId: loadout.userId,
             },
-        }); 
+        });
+        console.log('Loadout creado:', created);
+        return created;
     }
 
     async update(id: string, data: Partial<Loadout>): Promise<Loadout | null> {

@@ -4,16 +4,21 @@ import { Loadout } from 'src/loadouts/domain/entities/loadout.entity';
 
 @Controller('loadouts')
 export class LoadoutsController {
-  constructor(private readonly services: LoadoutsService) {}
+  constructor(private readonly services: LoadoutsService) { }
 
   @Get()
-    findAll() {
-      return this.services.findAll();
+  findAll() {
+    return this.services.findAll();
   }
 
   @Get(':id')
-    findOne(@Param('id') id: string) {
-      return this.services.findById(id);
+  findOne(@Param('id') id: string) {
+    return this.services.findById(id);
+  }
+
+  @Get('user/:userId')
+  findByUser(@Param('userId') userId: string): Promise<Loadout[]> {
+    return this.services.findByUserId(userId);
   }
 
   @Post()

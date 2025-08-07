@@ -12,4 +12,6 @@ export abstract class LoadoutRepository {
     abstract create(loadout: Omit<Loadout, 'id'>): Promise<Loadout>;
     abstract update(id: string, loadout: Partial<Loadout>): Promise<Loadout | null>;
     abstract delete(id: string): Promise<boolean>;
+
+    abstract findByUserId(userId: string): Promise<Loadout[]>;
 }
