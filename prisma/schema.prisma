@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id @default(uuid())
+  email    String    @unique
+  username String
+  password String
+  loadouts Loadout[]
+}
+
+model Loadout {
+  id              String   @id @default(uuid()) 
+  name            String
+  primaryWeapon   String   @map("primary_weapon")
+  secondaryWeapon String   @map("secondary_weapon")
+  perks           String[]
+  user            User     @relation(fields: [userId], references: [id])
+  userId          String   
+}
